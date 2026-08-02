@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Deshmukh — Data Engineer</title>
+<meta name="description" content="Data engineer working on multi-source ingestion, data quality and reconciliation across AWS and Snowflake.">
+
+<meta property="og:title" content="Anuj Deshmukh — Data Engineer">
+<meta property="og:description" content="Multi-source ingestion, data quality and reconciliation on AWS and Snowflake.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#101720;
+    --body:#333d4b;
+    --muted:#69737f;
+    --rule:#dfe4e9;
+    --rule-soft:#eceff2;
+    --paper:#f6f7f8;
+    --surface:#ffffff;
+    --accent:#0e6b5e;
+    --accent-soft:#e6f0ee;
+
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+    --measure:44rem;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#eef2f5;
+      --body:#c2cad3;
+      --muted:#8a95a1;
+      --rule:#2a323c;
+      --rule-soft:#20272f;
+      --paper:#0d1116;
+      --surface:#141a21;
+      --accent:#4ec3ad;
+      --accent-soft:#16302c;
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:var(--measure);
+    margin:0 auto;
+    padding:0 1.5rem;
+  }
+
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s,color .15s}
+  a:hover{color:var(--accent);border-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ---------- header ---------- */
+  header.top{
+    padding:2.5rem 0 0;
+  }
+  .top-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.75rem 1.5rem;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .wordmark{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1rem;
+    letter-spacing:.02em;
+    color:var(--ink);
+    border:0;
+  }
+  nav.top-nav{display:flex;gap:1.25rem}
+  nav.top-nav a{
+    font-family:var(--mono);
+    font-size:.75rem;
+    letter-spacing:.06em;
+    color:var(--muted);
+    border:0;
+  }
+  nav.top-nav a:hover{color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:3.5rem 0 2.75rem}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    color:var(--ink);
+    font-size:clamp(1.75rem,5.2vw,2.6rem);
+    line-height:1.18;
+    letter-spacing:-.018em;
+    margin:.9rem 0 1.1rem;
+    max-width:22ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:0;max-width:52ch}
+
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+    margin-top:1.75rem;
+  }
+  .actions a{
+    font-family:var(--mono);
+    font-size:.8125rem;
+    padding:.5rem .85rem;
+    border:1px solid var(--rule);
+    border-radius:2px;
+    background:var(--surface);
+    color:var(--ink);
+  }
+  .actions a:hover{border-color:var(--accent);color:var(--accent)}
+  .actions a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .actions a.primary:hover{opacity:.88;color:#fff}
+
+  /* ---------- figures strip (signature) ---------- */
+  .figures{
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--rule);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin:0;
+  }
+  .figures > div{
+    padding:.85rem 1rem .9rem 0;
+    border-right:1px solid var(--rule-soft);
+  }
+  .figures > div:last-child{border-right:0}
+  .figures dt{
+    font-family:var(--mono);
+    font-size:.625rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:.3rem;
+  }
+  .figures dd{
+    margin:0;
+    font-family:var(--mono);
+    font-size:1.0625rem;
+    font-weight:500;
+    color:var(--ink);
+    line-height:1.3;
+  }
+  @media (max-width:640px){
+    .figures{grid-template-columns:repeat(2,1fr)}
+    .figures > div{border-bottom:1px solid var(--rule-soft)}
+    .figures > div:nth-child(2n){border-right:0}
+    .figures > div:nth-last-child(-n+2){border-bottom:0}
+  }
+
+  /* ---------- pipeline spine ---------- */
+  .spine{
+    border-left:1px solid var(--rule);
+    margin:3.5rem 0 0 3px;
+    padding-left:1.9rem;
+  }
+  .stage{position:relative;padding-bottom:3.25rem}
+  .stage::before{
+    content:"";
+    position:absolute;
+    left:calc(-1.9rem - 5px);
+    top:.42rem;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--paper);
+    border:1.5px solid var(--accent);
+  }
+  .stage > h2{
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:500;
+    margin:0 0 1.35rem;
+  }
+
+  /* ---------- stack ---------- */
+  .stack{display:grid;gap:.9rem}
+  .stack-row{
+    display:grid;
+    grid-template-columns:8.5rem 1fr;
+    gap:.35rem 1rem;
+    align-items:start;
+  }
+  .stack-row .label{
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding-top:.18rem;
+  }
+  .stack-row .items{color:var(--ink);font-size:.9375rem}
+  @media (max-width:560px){
+    .stack-row{grid-template-columns:1fr}
+  }
+
+  /* ---------- entries ---------- */
+  .entry{margin-bottom:2.25rem}
+  .entry:last-child{margin-bottom:0}
+  .entry-head{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.15rem .75rem;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  .entry h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.0625rem;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-.005em;
+  }
+  .entry h3 a{border-bottom-color:var(--rule)}
+  .entry .when{
+    font-family:var(--mono);
+    font-size:.75rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .entry .role{
+    font-size:.875rem;
+    color:var(--muted);
+    margin:.15rem 0 .6rem;
+  }
+  .entry ul{
+    margin:.6rem 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .entry li{
+    position:relative;
+    padding-left:1.05rem;
+    margin-bottom:.5rem;
+    font-size:.9375rem;
+  }
+  .entry li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.62em;
+    width:5px;height:1px;
+    background:var(--accent);
+  }
+  .entry li:last-child{margin-bottom:0}
+  .entry p{margin:.5rem 0 0;font-size:.9375rem}
+
+  .tags{
+    margin-top:.7rem;
+    font-family:var(--mono);
+    font-size:.75rem;
+    color:var(--muted);
+  }
+
+  /* ---------- contact ---------- */
+  .contact-list{
+    display:grid;
+    gap:.55rem;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .contact-list li{
+    display:grid;
+    grid-template-columns:5.5rem 1fr;
+    gap:1rem;
+    font-size:.9375rem;
+  }
+  .contact-list .k{
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding-top:.2rem;
+  }
+
+  footer{
+    border-top:1px solid var(--rule-soft);
+    margin-top:1rem;
+    padding:1.5rem 0 3rem;
+    font-family:var(--mono);
+    font-size:.6875rem;
+    letter-spacing:.06em;
+    color:var(--muted);
+  }
+
+  /* ---------- motion ---------- */
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    *{scroll-behavior:auto !important}
+  }
+
+  .skip{
+    position:absolute;left:-9999px;
+  }
+  .skip:focus{
+    left:1rem;top:1rem;z-index:10;background:var(--surface);
+    padding:.5rem .8rem;border:1px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <span class="wordmark">Anuj Deshmukh</span>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <p class="eyebrow">Data Engineer · Pune, India</p>
+      <h1>I move data between systems that <em>disagree</em> with each other — and prove which number is right.</h1>
+      <p>Two years building ingestion and reconciliation pipelines for a US media measurement client, across AWS and Snowflake. Most of my work is the unglamorous part: making sure thirty vendors reporting the same metric three different ways end up as one number an analyst can trust.</p>
+
+      <div class="actions">
+        <a class="primary" href="Anuj_Deshmukh_Resume.pdf">Resume (PDF)</a>
+        <a href="https://github.com/ianujdeshmukh49">GitHub</a>
+        <a href="https://linkedin.com/in/ianujdeshmukh">LinkedIn</a>
+        <a href="mailto:ianujdeshmukh49@gmail.com">Email</a>
+      </div>
+    </section>
+
+    <dl class="figures">
+      <div>
+        <dt>Rows / day</dt>
+        <dd>~8M</dd>
+      </div>
+      <div>
+        <dt>Vendor sources</dt>
+        <dd>30+</dd>
+      </div>
+      <div>
+        <dt>Warehouse scale</dt>
+        <dd>5.8B rows</dd>
+      </div>
+      <div>
+        <dt>Reconciliation</dt>
+        <dd>2d &rarr; 15m</dd>
+      </div>
+    </dl>
+
+    <div class="spine">
+
+      <!-- ============ STACK ============ -->
+      <section class="stage reveal" id="stack">
+        <h2>Stack</h2>
+        <div class="stack">
+          <div class="stack-row">
+            <span class="label">Core</span>
+            <span class="items">Python, advanced SQL, Snowflake, AWS</span>
+          </div>
+          <div class="stack-row">
+            <span class="label">Pipelines</span>
+            <span class="items">Glue, Step Functions, EventBridge, Lambda, Airflow, dbt, medallion architecture</span>
+          </div>
+          <div class="stack-row">
+            <span class="label">Storage</span>
+            <span class="items">S3, Apache Iceberg, Parquet, Kafka</span>
+          </div>
+          <div class="stack-row">
+            <span class="label">Quality</span>
+            <span class="items">Schema and null checks, row-count reconciliation, freshness SLAs, anomaly detection</span>
+          </div>
+          <div class="stack-row">
+            <span class="label">Reporting</span>
+            <span class="items">Power BI (DAX, RLS), Streamlit, Apache Superset</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section class="stage reveal" id="work">
+        <h2>Work</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Diacto Technologies</h3>
+            <span class="when">May 2026 — now</span>
+          </div>
+          <p class="role">Data &amp; AI Engineer · US media measurement client</p>
+          <ul>
+            <li>Own daily ingestion of ~8M rows from 30+ ad-server and media vendor APIs into a governed Snowflake warehouse, replacing a legacy BI platform of ~5.8B rows and 230 tables.</li>
+            <li>Built the data-quality layer — schema, null, duplicate and row-count checks on every load, plus freshness alerts that surface anomalies before they reach a report.</li>
+            <li>Wrote the reconciliation models that compare first-party and third-party impression and revenue figures. What took an analyst two days of manual chasing now resolves in fifteen minutes.</li>
+            <li>Handle pipeline monitoring and incident triage. Traced a hundred-day silent data outage back through query history and rebuilt the pipeline with validated backfills.</li>
+            <li>Onboard and mentor three junior engineers, and wrote the Snowflake and AWS ramp-up curriculum they learn from.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Diacto Technologies</h3>
+            <span class="when">Jun 2025 — Apr 2026</span>
+          </div>
+          <p class="role">Associate Data Analyst</p>
+          <ul>
+            <li>Built 10+ executive Power BI dashboards over Snowflake models using DAX and row-level security. Earned Microsoft PL-300 along the way.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="stage reveal" id="projects">
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Hybrid streaming and batch pipeline</h3>
+            <span class="when">2025</span>
+          </div>
+          <p>Dual ingestion sustaining ~5K events/sec through Apache Kafka alongside scheduled batch extracts, decoupled from warehouse compute by an S3 landing zone. Airflow-orchestrated dbt builds 15+ tested models into a star schema.</p>
+          <p class="tags">Kafka · Airflow · dbt · Snowflake · S3</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Iceberg lakehouse lab</h3>
+            <span class="when">2026</span>
+          </div>
+          <p>A personal lab for open table formats on S3 — MERGE upserts, partition evolution, snapshot time travel and compaction, catalogued in Glue and queried through Athena. Built to understand what a lakehouse actually costs to scan.</p>
+          <p class="tags">Apache Iceberg · S3 · Glue Catalog · Athena</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Lumina — autonomous BI agent</h3>
+            <span class="when">2025</span>
+          </div>
+          <p>An LLM-orchestrated agent that infers schemas, extracts KPIs and assembles Superset dashboards through headless REST APIs, turning a multi-hour analyst build into about three minutes.</p>
+          <p class="tags">AWS Bedrock · FastAPI · Snowflake · Superset</p>
+        </div>
+
+        <!--
+        TEMPLATE — copy this block to add a project.
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3><a href="REPO_URL">Project name</a></h3>
+            <span class="when">2026</span>
+          </div>
+          <p>One or two sentences. Say what it does and what you learned, not what stack it uses — the tags below do that.</p>
+          <p class="tags">Tool · Tool · Tool</p>
+        </div>
+        -->
+      </section>
+
+      <!-- ============ TEACHING ============ -->
+      <section class="stage reveal" id="teaching">
+        <h2>Teaching</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <h3>A data engineering curriculum</h3>
+            <span class="when">Ongoing</span>
+          </div>
+          <p>I came out of a tier-3 college with no senior engineer to learn from, so I'm building the structured course I wish I'd had — SQL, Python, AWS and Snowflake, taught in order, nothing assumed before it's earned. I'm the first student. Three interns at work are the next.</p>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="stage reveal" id="contact">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li><span class="k">Email</span> <a href="mailto:ianujdeshmukh49@gmail.com">ianujdeshmukh49@gmail.com</a></li>
+          <li><span class="k">GitHub</span> <a href="https://github.com/ianujdeshmukh49">github.com/ianujdeshmukh49</a></li>
+          <li><span class="k">LinkedIn</span> <a href="https://linkedin.com/in/ianujdeshmukh">linkedin.com/in/ianujdeshmukh</a></li>
+          <li><span class="k">Based in</span> <span>Pune, India · open to relocation</span></li>
+        </ul>
+      </section>
+
+    </div><!-- /spine -->
+  </main>
+
+  <footer>
+    Last updated August 2026 · Built as a single HTML file
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
